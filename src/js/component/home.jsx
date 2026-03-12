@@ -1,26 +1,35 @@
 import React from "react";
+import Navbar from "./Navbar";
+import Card from "./Card";
+import Grid from "./Grid";
+import Footer from "./Footer";
 
 //include images into your bundle
 import rigoImage from "../../img/rigo-baby.jpg";
 
 //create your first component
 const Home = () => {
-	return (
-		<div className="text-center">
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
-		</div>
-	);
+  const cards = [
+    "card title 1",
+    "card title 2",
+    "card title 3",
+    "card title 4",
+  ];
+  return (
+    <div className="">
+      <Navbar />
+      <Grid />
+      <div className="row">
+        {cards.map((card, index) => (
+          <div className="col-12 col-lg-3" key={index}>
+            <Card info={card} />
+          </div>
+        ))}
+      </div>
+      <Footer />
+    </div>
+  );
 };
 
 export default Home;
+
